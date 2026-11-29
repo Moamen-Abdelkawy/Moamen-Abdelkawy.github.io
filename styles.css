@@ -655,7 +655,14 @@ time {
   max-width: var(--measure);
 }
 
+.feature > p + p:not(.feature__links) {
+  margin-top: 0.9em;
+}
+
 .feature__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.75rem;
   margin-top: 1.5rem;
   font-family: var(--sans);
   font-size: 1.0625rem;
@@ -702,6 +709,12 @@ time {
   font-size: 1.125rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+.results--text td {
+  white-space: normal;
+  font-size: 1.0625rem;
+  font-weight: 500;
 }
 
 .results tbody tr:last-child th,

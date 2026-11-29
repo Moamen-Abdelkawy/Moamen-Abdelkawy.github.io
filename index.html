@@ -219,16 +219,34 @@
             <p class="feature__links"><a href="panamax-forecasting.html">Read research brief and methodology →</a></p>
           </article>
 
+          <article class="feature">
+            <h3 class="feature__title">International Trade Analyzer</h3>
+            <p class="feature__meta">Open-source Python platform · UN COMTRADE (1962–present) &amp; CEPII BACI (1995–2024) · MIT License</p>
+            <p>An end-to-end multilateral and bilateral trade-intelligence engine integrating live UN COMTRADE API data (annual and monthly, 1962–present) with CEPII’s BACI database (1995–2024 across ~200 countries, with PyArrow/Parquet caching for sub-second loads). Runnable interactively, from the command line, or in CSV batches across HS 2-, 4-, and 6-digit codes, each query generates a complete publication folder: a 15+ sheet Excel workbook (XlsxWriter), up to 10 house-style Matplotlib charts, a numbered Word report (python-docx), and a Markdown summary with programmatically written key findings.</p>
+            <p>Its analytical core computes World Bank US CPI-deflated real growth, CAGR, HHI concentration, and unit values (USD/t), plus dedicated single-partner reports covering competitor shares, relative pricing, reciprocal position in the partner’s own trade, and side-by-side unadjusted COMTRADE mirror statistics. Built around strict zero-imputation safeguards—enforcing explicit <em>Missing</em> and <em>Mixed units</em> guards, flagging source estimates, tracking HS classification editions, running an automated BACI-vs.-COMTRADE audit sheet to catch 6-digit mirror double-counting, and validating with a <code>unittest</code> suite.</p>
+            <table class="results results--text">
+              <caption class="visually-hidden">Capabilities and safeguards of the International Trade Analyzer</caption>
+              <thead>
+                <tr><th scope="col">Dimension</th><th scope="col">Scope</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Data coverage</th><td>1962–present (COMTRADE) · 1995–2024 (BACI)</td></tr>
+                <tr><th scope="row">Analysis pipelines</th><td>All-partners &amp; bilateral mirror reports</td></tr>
+                <tr><th scope="row">Outputs per query</th><td>15+ sheet .xlsx · .docx · up to 10 charts · .md</td></tr>
+                <tr><th scope="row">Statistical safeguards</th><td>Zero imputation · BACI/COMTRADE check · unittest</td></tr>
+              </tbody>
+            </table>
+            <p class="feature__links">
+              <a href="https://github.com/Moamen-Abdelkawy/InternationalTradeAnalyzer" target="_blank" rel="noopener">View code on GitHub<span class="ext" aria-hidden="true">&nbsp;↗</span></a>
+              <a href="https://github.com/Moamen-Abdelkawy/InternationalTradeAnalyzer/blob/main/Usage_Guide.md" target="_blank" rel="noopener">Read usage and methodology guide<span class="ext" aria-hidden="true">&nbsp;↗</span></a>
+            </p>
+          </article>
+
           <div class="projects">
             <article class="project">
               <h3 class="project__title">NNC daily shipping market report</h3>
               <p>Designed and built National Navigation Company’s public daily market report: a self-validating Excel reporting system with automated data-integrity gates, Baltic FFA contract-roll logic computed on a UK business-day calendar using dynamic array functions, and documented methodology.</p>
               <p class="project__links"><a href="https://nnc.com.eg/reports-download" target="_blank" rel="noopener">View published reports at nnc.com.eg<span class="ext" aria-hidden="true">&nbsp;↗</span></a></p>
-            </article>
-            <article class="project">
-              <h3 class="project__title">International trade flow analyzer</h3>
-              <p>A Python tool for bilateral trade analysis that combines harmonized BACI data (1995–2024) with the live UN COMTRADE API (1962–present). It has an interactive command-line interface, fuzzy country matching, multi-level HS code support, professional visualizations, and comprehensive data exports for researchers, policy analysts, and trade professionals.</p>
-              <p class="project__links"><a href="https://github.com/Moamen-Abdelkawy/InternationalTradeAnalyzer" target="_blank" rel="noopener">View code on GitHub<span class="ext" aria-hidden="true">&nbsp;↗</span></a></p>
             </article>
             <article class="project">
               <h3 class="project__title">Multi-asset deep learning trading</h3>
