@@ -1,5 +1,9 @@
-# Ignore local working files and private capstone source documents
+# Ignore local working files, private capstone sources, and internal agent/handover files
 capstone/
+.agents/
+Tools/
+Notes/
+HANDOVER.md
 preview.html
 deployment_guide.md
 state/
