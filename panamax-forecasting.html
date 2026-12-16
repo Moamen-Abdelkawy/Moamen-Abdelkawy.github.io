@@ -96,8 +96,8 @@
         <div class="section__inner">
           <h2 class="section__title" id="overview-title">Market problem</h2>
           <div class="section__body prose">
-            <p>Dry bulk shipping carries over 40% of global maritime trade, and Panamax vessels account for 23.1% of the dry bulk fleet. Over the study window (January 2019 – November 2025, 1,796 trading days), Panamax spot rates swung between $3,785 and $47,500 per day—a 12.5× range overall, and up to 22× on the Atlantic route—exposing shipowners, charterers, and commodity desks to sharp timing risk.</p>
-            <p>Classical linear time-series models such as ARIMA and GARCH assume stable structure and linear dynamics, failing during sudden geopolitical or supply shocks. Rather than bolting classical and ML models together in a fragile two-stage hybrid where stage-1 errors compound, we designed an <strong>implicit hybrid</strong>: embedding autoregressive, volatility, and economic spread structure directly inside six independent XGBoost models—one for each route-horizon pair.</p>
+            <p>Dry bulk shipping carries over 40% of global maritime trade, and Panamax vessels account for 23.1% of the dry bulk fleet. Over the study window (January 2019 – November 2025, 1,796 trading days), Panamax spot rates swung between $3,785 and $47,500 per day, a 12.5× range overall, and up to 22× on the Atlantic route, exposing shipowners, charterers, and commodity desks to sharp timing risk.</p>
+            <p>Classical linear time-series models such as ARIMA and GARCH assume stable structure and linear dynamics, failing during sudden geopolitical or supply shocks. Rather than bolting classical and ML models together in a fragile two-stage hybrid where stage-1 errors compound, we designed an <strong>implicit hybrid</strong>: embedding autoregressive, volatility, and economic spread structure directly inside six independent XGBoost models, one for each route-horizon pair.</p>
 
             <div class="two-col">
               <div class="basin-card">
@@ -120,7 +120,7 @@
         <div class="section__inner">
           <h2 class="section__title" id="features-title">Data &amp; features</h2>
           <div class="section__body prose">
-            <p>We harmonized 701 raw indicators from three institutional sources—<strong>Clarksons Shipping Intelligence</strong> (634 supply, demand, and congestion series), the <strong>Baltic Exchange</strong> (spot routes, BPI/BDI/C5TC indices, and 22 Forward Freight Assessment contracts), and <strong>Ship &amp; Bunker</strong> (daily VLSFO and MGO fuel prices)—onto a 1,796-day Baltic trading calendar.</p>
+            <p>We harmonized 701 raw indicators from three institutional sources, <strong>Clarksons Shipping Intelligence</strong> (634 supply, demand, and congestion series), the <strong>Baltic Exchange</strong> (spot routes, BPI/BDI/C5TC indices, and 22 Forward Freight Assessment contracts), and <strong>Ship &amp; Bunker</strong> (daily VLSFO and MGO fuel prices), onto a 1,796-day Baltic trading calendar.</p>
             <p>All predictors carry a strict 1-day publication lag (<em>t</em> − 1 predicts <em>t</em> + <em>h</em>) to eliminate look-ahead bias, and target horizons (7, 14, and 28 calendar days) are modeled as stationary logarithmic returns <em>y</em><sub>t,h</sub> = ln(<em>P</em><sub>t+h</sub> / <em>P</em><sub>t</sub>) (ADF <em>p</em> &lt; 0.001 across all six targets). After frequency-aware VIF correlation filtering (|<em>ρ</em>| &gt; 0.95) reduced 701 series to 186 base inputs, differential transformations (level, first difference, percent change, YoY, and 30-day rolling volatility applied only to true daily series) produced <strong>245 engineered features</strong> across seven economic categories.</p>
 
             <table class="results">
@@ -129,13 +129,13 @@
                 <tr><th scope="col">Feature category (count)</th><th scope="col">Mean gain share</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Autoregressive dynamics (90) — lagged spot rates (1–28 days)</th><td>42.3%</td></tr>
-                <tr><th scope="row">Momentum (45) — cross-route log returns and term-structure trends</th><td>18.4%</td></tr>
-                <tr><th scope="row">Cross-route &amp; fuel arbitrage (12) — Atlantic–Pacific &amp; Rotterdam–Singapore spreads</th><td>16.1%</td></tr>
-                <tr><th scope="row">Volatility clustering (30) — 7-, 14-, and 30-day rolling volatility</th><td>10.8%</td></tr>
-                <tr><th scope="row">Fundamental supply–demand (25) — orderbook, demolition, hire indices, trade flows</th><td>6.7%</td></tr>
-                <tr><th scope="row">Technical indicators (25) — RSI(14), MACD, Bollinger Band position</th><td>4.1%</td></tr>
-                <tr><th scope="row">Missing-data liquidity flags (18) — weekend, holiday, and thin-market regimes</th><td>1.6%</td></tr>
+                <tr><th scope="row">Autoregressive dynamics (90): lagged spot rates (1–28 days)</th><td>42.3%</td></tr>
+                <tr><th scope="row">Momentum (45): cross-route log returns and term-structure trends</th><td>18.4%</td></tr>
+                <tr><th scope="row">Cross-route &amp; fuel arbitrage (12): Atlantic–Pacific &amp; Rotterdam–Singapore spreads</th><td>16.1%</td></tr>
+                <tr><th scope="row">Volatility clustering (30): 7-, 14-, and 30-day rolling volatility</th><td>10.8%</td></tr>
+                <tr><th scope="row">Fundamental supply–demand (25): orderbook, demolition, hire indices, trade flows</th><td>6.7%</td></tr>
+                <tr><th scope="row">Technical indicators (25): RSI(14), MACD, Bollinger Band position</th><td>4.1%</td></tr>
+                <tr><th scope="row">Missing-data liquidity flags (18): weekend, holiday, and thin-market regimes</th><td>1.6%</td></tr>
               </tbody>
             </table>
 
@@ -154,7 +154,7 @@
         <div class="section__inner">
           <h2 class="section__title" id="calibration-title">Phase-shift calibration</h2>
           <div class="section__body prose">
-            <p>Initial out-of-sample evaluation revealed a striking diagnostic paradox: raw models achieved 74.9% average threshold directional accuracy (84.2%–89.5% at 1 week), yet averaged a Theil’s U₁ of 0.959—barely ahead of a random walk. Plotting predictions against actuals showed that forecast peaks and troughs matched market shape closely, but consistently arrived <strong>5 to 7 days early</strong>.</p>
+            <p>Initial out-of-sample evaluation revealed a striking diagnostic paradox: raw models achieved 74.9% average threshold directional accuracy (84.2%–89.5% at 1 week), yet averaged a Theil’s U₁ of 0.959, barely ahead of a random walk. Plotting predictions against actuals showed that forecast peaks and troughs matched market shape closely, but consistently arrived <strong>5 to 7 days early</strong>.</p>
             <p>Permutation testing (1,000 random shuffles per model, <em>p</em> &lt; 0.001) and day-of-week ablation tests ruled out calendar artifacts. The root cause lies in <strong>freight market microstructure</strong>: unlike exchange-traded equities with millisecond prints, dry bulk fixtures are negotiated bilaterally over phone and chat and aggregated into published Baltic indices with a 5–7 day reporting lag.</p>
 
             <figure class="lag-diagram">
@@ -208,7 +208,7 @@
         <div class="section__inner">
           <h2 class="section__title" id="results-title">Statistical results</h2>
           <div class="section__body prose">
-            <p>Across the out-of-sample test set (1,398–1,415 trading days per model via expanding-window evaluation), phase-shift calibration reduced RMSE by an average of <strong>34.2%</strong>—and by 57.9%–64.3% at the 1-week operational horizon—bringing every route and horizon comfortably below both the random walk (U₁ &lt; 1.0) and 60-day moving average (U₃ &lt; 1.0) benchmarks.</p>
+            <p>Across the out-of-sample test set (1,398–1,415 trading days per model via expanding-window evaluation), phase-shift calibration reduced RMSE by an average of <strong>34.2%</strong>, and by 57.9%–64.3% at the 1-week operational horizon, bringing every route and horizon comfortably below both the random walk (U₁ &lt; 1.0) and 60-day moving average (U₃ &lt; 1.0) benchmarks.</p>
 
             <div class="table-scroll" tabindex="0" aria-label="Post-calibration statistical performance across all six models">
               <table class="results results--wide">
@@ -281,7 +281,7 @@
             <p class="table-caption">Base-case simulation (<em>C</em> = $250/trade, <em>D</em> = 45 days). Sharpe ratios are annualized from trade-level P&amp;L without risk-free rate adjustment.</p>
 
             <h3 class="prose-subheading">Robustness &amp; practical limitations</h3>
-            <p>Profitability held across all <strong>54 sensitivity scenarios</strong> varying transaction costs ($0, $250, $500) and holding periods (30, 45, 60 days), with even the harshest stress case ($500 cost, 30-day hold) generating $526.6M. Across subperiods—pre-COVID stability (2019–2020 Q1, U₁ = 0.58), COVID volatility spikes (2020 Q2–2021, U₁ = 0.68, TDA 88.7%), and post-COVID normalization (2022–2025, U₁ = 0.61)—every regime remained profitable with U₁ well below 1.0.</p>
+            <p>Profitability held across all <strong>9 sensitivity scenarios</strong> (54 model-level variants) varying transaction costs ($0, $250, $500) and holding periods (30, 45, 60 days), with even the harshest stress case ($500 cost, 30-day hold) generating $526.6M. Every regime remained profitable with U₁ well below 1.0 across subperiods: pre-COVID stability (2019–2020 Q1, U₁ = 0.58), COVID volatility spikes (2020 Q2–2021, U₁ = 0.68, TDA 88.7%), and post-COVID normalization (2022–2025, U₁ = 0.61).</p>
             <p>In live deployment, practical boundaries still apply: backtests assume spot execution without 1%–3% bid-ask slippage on large multi-vessel fixtures, rely on timely proprietary data feeds, and require ongoing retraining to guard against structural regime shifts such as canal disruptions or new maritime emissions rules. Even with those caveats, the framework provides chartering and risk desks with an objective, economically explainable edge.</p>
 
             <p class="section__more"><a href="index.html#projects">← Back to portfolio</a></p>

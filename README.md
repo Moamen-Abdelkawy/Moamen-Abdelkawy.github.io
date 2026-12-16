@@ -2,7 +2,7 @@
 
 Source for my professional profile at [moamen-abdelkawy.github.io](https://moamen-abdelkawy.github.io).
 
-I'm a Senior Economist at National Navigation Company in Cairo. I use econometrics and machine learning to measure how economic shocks move shipping, commodity, and financial markets, and to forecast where they go next. I hold an MSc in Financial Engineering from WorldQuant University and have 19 years of experience in economic research, quantitative modeling, and university teaching.
+I'm a Lead Economist at National Navigation Company in Cairo. I use econometrics and machine learning to measure how economic shocks move shipping, commodity, and financial markets, and to forecast where they go next. I hold an MSc in Financial Engineering from WorldQuant University and have 19 years of experience in economic research, quantitative modeling, and university teaching.
 
 ## Files
 
@@ -22,7 +22,7 @@ I'm a Senior Economist at National Navigation Company in Cairo. I use econometri
 
 All content is plain HTML and CSS, so no build step is needed.
 
-- **New role:** copy an `<li class="role">` block in the Experience section of `index.html`. Move the `role--current` class to the newest role so its marker stays highlighted.
+- **New role or promotion:** add an `<li class="role">` inside an existing employer's `<ol class="employer__roles">` (for a promotion) or copy an `<li class="employer">` block (for a new organization) in `index.html`, and move `role--current` to the newest role.
 - **New article or project:** copy an existing `<li>` in the Writing section or an `<article class="project">` block in Projects.
 - **New résumé:** upload the new PDF with the same filename (`Moamen_Abdelkawy_Resume.pdf`).
 
